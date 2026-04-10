@@ -1,0 +1,6 @@
+name: oled_display
+version: "1.0.0"
+description: OLED display component for ESP-IDF
+url: https://github.com/shachi-lab/oled_display
+dependencies:
+  idf: ">=5.0"

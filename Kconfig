@@ -1,0 +1,53 @@
+menu "OLED Display"
+    help
+        Configuration options for the OLED display component.
+
+config OLED_DISPLAY_ENABLE
+    bool 
+    default y
+
+if OLED_DISPLAY_ENABLE
+
+    choice OLED_BUS_TYPE
+        prompt "OLED bus type"
+        default OLED_BUS_I2C
+        help
+            Select the bus implementation used by this OLED component.
+
+    config OLED_BUS_I2C
+        bool "Use I2C interface"
+        help
+            Use I2C as the communication interface for the OLED display.
+
+    config OLED_BUS_SPI
+        bool "Use SPI interface"
+        help
+            Use SPI as the communication interface for the OLED display.
+    endchoice
+
+    choice OLED_PANEL_TYPE
+        prompt "OLED controller type"
+        default OLED_PANEL_SSD1306
+        help
+            Select the OLED controller.
+
+        config OLED_PANEL_SSD1306
+            bool "SSD1306"
+
+        config OLED_PANEL_SH1106
+            bool "SH1106 (reserved)"
+            depends on n
+    endchoice
+
+    config OLED_USE_DOUBLE_BUFFER
+        bool "Enable double buffering"
+        default y
+        help
+            Enable double buffering for the display.
+
+            This reduces unnecessary updates by sending only changed regions,
+            but requires additional memory.
+
+endif
+
+endmenu
